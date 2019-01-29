@@ -1,4 +1,3 @@
-- To reduce dimensionality, we can separate the numerical and categorical variables and remove the correlated variables. For numerical variables, we’ll use correlation. For categorical variables, we’ll use the chi-square test.
 
 
 -  **Is rotation necessary in PCA? If yes, Why? What will happen if you don’t rotate the components?**<br/>
@@ -54,9 +53,3 @@ Bias error is useful to quantify how much on an average are the predicted values
 We can use the following methods:<br/>
 Since logistic regression is used to predict probabilities, we can use AUC-ROC curve along with confusion matrix to determine its performance.<br/>
 Also, the analogous metric of adjusted R² in logistic regression is AIC. AIC is the measure of fit which penalizes model for the number of model coefficients. Therefore, we always prefer model with minimum AIC value.<br/>Null Deviance indicates the response predicted by a model with nothing but an intercept. Lower the value, better the model. Residual deviance indicates the response predicted by a model on adding independent variables. Lower the value, better the model.
-
-
-##### Autoencoder
-For higher dimensional data, autoencoders are capable of learning a complex representation of the data (manifold) which can be used to describe observations in a lower dimensionality and correspondingly decoded into the original input space.
-##### Tolerance
-Tolerance (1 / VIF) is used as an indicator of multicollinearity. It is an indicator of percent of variance in a predictor which cannot be accounted by other predictors. Large values of tolerance is desirable.
