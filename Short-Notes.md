@@ -1,3 +1,6 @@
+
+
+##### Others Points
 - To reduce dimensionality, we can separate the numerical and categorical variables and remove the correlated variables. For numerical variables, we’ll use correlation. For categorical variables, we’ll use the chi-square test.
 
 - R-squared is the proportion of variance explained, meaning the proportion of variance in the observed data that is explained by the model, or the reduction in error over the null model.
@@ -8,6 +11,25 @@
 - Random Forests is a slight variation of bagged trees that has even better performance! Here's how it works:<br/>
   - Exactly like bagging, we create an ensemble of decision trees using bootstrapped samples of the training set.
   - However, when building each tree, each time a split is considered, a random sample of m predictors is chosen as split candidates from the full set of p predictors. The split is only allowed to use one of those m predictors.
+  - **Notes**:
+
+  - A new random sample of predictors is chosen for every single tree at every single split.
+  - For classification, m is typically chosen to be the square root of p. For regression, m is typically chosen to be somewhere between p/3 and p.
+  - **What's the point?**
+
+  - Suppose there is one very strong predictor in the data set. When using bagged trees, most of the trees will use that predictor as the top split, resulting in an ensemble of similar trees that are "highly correlated".
+  - Averaging highly correlated quantities does not significantly reduce variance (which is the entire goal of bagging).
+  - By randomly leaving out candidate predictors from each split, Random Forests "decorrelates" the trees, such that the averaging process can reduce the variance of the resulting model.
+- **Linear models can overfit if you include irrelevant features.**<br/>
+Question: Why would that be the case?<br/>
+Answer: Because it will learn a coefficient for any feature you feed into the model, regardless of whether that feature has the signal or the noise.<br/>
+This is especially a problem when p (number of features) is close to n (number of observations), because that model will naturally have high variance.<br/>
+**Linear models can also overfit when the included features are highly correlated.**<br/>
+"...coefficient estimates for Ordinary Least Squares rely on the independence of the model terms. When terms are correlated and the columns of the design matrix X have an approximate linear dependence, the design matrix becomes close to singular and as a result, the least-squares estimate becomes highly sensitive to random errors in the observed response, producing a large variance."<br/>
+**Linear models can also overfit if the coefficients are too large.**<br/>
+Question: Why would that be the case?<br/>
+Answer: Because the larger the absolute value of the coefficient, the more power it has to change the predicted response. Thus it tends toward high variance, which can result in overfitting.
+
 
 
 ##### Autoencoder
