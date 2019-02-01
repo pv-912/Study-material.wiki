@@ -9,6 +9,8 @@ Mini-batch gradient descent uses n data points (instead of 1 sample in SGD) at e
 Jacobian matrix is the square matrix with first order partial derivatives (if exists) of a function<br/>
 The trace of the Hessian matrix is known as the Laplacian operator denoted by ∇2,
 
+- Validation Dataset: The sample of data used to provide an unbiased evaluation of a model fit on the training dataset while tuning model hyperparameters. The evaluation becomes more biased as skill on the validation dataset is incorporated into the model configuration.
+
 - Both the RMSE and the MAE are ways to measure the distance between two vectors: the vector of predictions and the vector of target values. Various distance measures, or norms, are possible:
    - Computing the root of a sum of squares (RMSE) corresponds to the Euclidian norm: it is the notion of distance you are familiar with. It is also called the ℓ2 norm(...)
    - Computing the sum of absolutes (MAE) corresponds to the ℓ1 norm,(...). It is sometimes called the Manhattan norm because it measures the distance between two points in a city if you can only travel along orthogonal city blocks.
