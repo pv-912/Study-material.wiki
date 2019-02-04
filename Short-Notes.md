@@ -1,6 +1,8 @@
 
 
 ##### Others Points
+- Tensors are the standard way of representing data in deep learning. They are just multidimensional array, an extension of two-dimensional tables(matrices)  to data with higher dimensions.
+
 - in GD, you have to run through ALL the samples in your training set to do a single update for a parameter in a particular iteration, in SGD, on the other hand, you use ONLY ONE or SUBSET of training sample from your training set to do the update for a parameter in a particular iteration. If you use SUBSET, it is called Minibatch Stochastic gradient Descent.<br/>
 SGD often converges much faster compared to GD but the error function is not as well minimized as in the case of GD. Often in most cases, the close approximation that you get in SGD for the parameter values are enough because they reach the optimal values and keep oscillating there. The error cuve is noiser rather than smooth as in GD<br/>
 Mini-batch gradient descent uses n data points (instead of 1 sample in SGD) at each iteration.
