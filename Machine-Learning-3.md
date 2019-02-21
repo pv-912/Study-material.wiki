@@ -100,3 +100,4 @@ Data that captures the state of the variables of a model at a particular time. C
 - What is Standardization and Normalisation? Give one advantage of each over the other ?<br/>
 Both are feature scaling techniques.<br/>
 Standardization is less affected by outliers as compared to Normalisation. Standardization doesn’t bound values to a specific range which may be a problem for some algorithms where an input is bounded between ranges.
+In statistics, Standardization is the subtraction of the mean and then dividing by its standard deviation. In Algebra, Normalization is the process of dividing of a vector by its length and it transforms your data into a range between 0 and 1. 
