@@ -10,3 +10,5 @@ Run jupyter from remote server
 Add ssh key to remote server
 `ssh-copy-id user@ip-address`
 
+docker login 
+`su - ${USER}`
