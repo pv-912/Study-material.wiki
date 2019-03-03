@@ -1,14 +1,44 @@
-Find duplicate file
-`fdupes -m <dir>`
 
-Count number of files in dir 
-`ls -1 | wc -l`
+`fdupes -m <dir>` Find duplicate file
 
-Run jupyter from remote server
-` ssh -L 8888:127.0.0.1:8888 liggghts@192.168.104.66 -N -v -v`
+`ls -1 | wc -l` Count number of files in dir 
 
-Add ssh key to remote server
-`ssh-copy-id user@ip-address`
+` ssh -L 8888:127.0.0.1:8888 liggghts@192.168.104.66 -N -v -v` Run jupyter from remote server
 
-docker login 
-`su - ${USER}`
+`ssh-copy-id user@ip-address` Add ssh key to remote server
+ 
+`su - ${USER}` docker login
+
+`docker ps -a` to view all docker container
+
+`docker run -p 4000:80 bookbrainz`  Run the docker app
+
+`docker run -d -p 4000:80 bookbrainz`  Run the docker app in background
+
+`docker build -t friendlyhello .`  Create image using this directory's Dockerfile
+
+`docker container ls`                                 List all running containers
+
+`docker container ls -a`              List all containers, even those not running
+
+`docker container stop <hash>`            Gracefully stop the specified container
+
+`docker container kill <hash>`          Force shutdown of the specified container
+
+`docker container rm <hash>`         Remove specified container from this machine
+
+`docker container rm $(docker container ls -a -q)`          Remove all containers
+
+`docker image ls -a `                             List all images on this machine
+
+`docker image rm <image id>`             Remove specified image from this machine
+
+`docker image rm $(docker image ls -a -q)`    Remove all images from this machine
+
+`docker login`              Log in this CLI session using your Docker credentials
+
+`docker tag <image> username/repository:tag`   Tag <image> for upload to registry
+
+`docker push username/repository:tag`             Upload tagged image to registry
+
+`docker run username/repository:tag`                    Run image from a registry
