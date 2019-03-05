@@ -5,7 +5,7 @@
 
 `npm install elasticsearch/elasticsearch-js#master`  elastic search error handled
  
-`sanitize-html-react`  error
+`sanitize-html-react`  `knex@0.12.9` error
 
 `netstat -anp tcp | grep 6379`  see port usage using net-tools
 
