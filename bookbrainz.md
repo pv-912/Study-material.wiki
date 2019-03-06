@@ -9,5 +9,11 @@
 
 `netstat -anp tcp | grep 6379`  see port usage using net-tools
 
+`psql -h hostname -d databasename -U username -f file.sql`  postgres dump
+
+`sudo -u postgres psql`
+
+`sudo nano /etc/postgresql/10/main/pg_hba.conf`  peer -> trust -> md5 then `ALTER USER postgres PASSWORD 'my_postgres_password';` 
+
 - [VBoxManage not found. Make sure VirtualBox is installed and VBoxManage is in the path](https://github.com/docker/machine/issues/4590#issuecomment-432821143)
 
