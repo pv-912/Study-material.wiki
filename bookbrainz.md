@@ -1,6 +1,8 @@
 `/etc/init.d/redis-server stop`
 `/etc/init.d/redis-server start`   switch redis server
 
+`sudo kill `sudo lsof -t -i:5432`` kill tcp port
+
 `sudo service postgresql stop`  stop postgres
 
 `npm install elasticsearch/elasticsearch-js#master`  elastic search error handled
@@ -12,6 +14,7 @@
 `psql -h hostname -d databasename -U username -f file.sql`  postgres dump
 
 `sudo -u postgres psql`
+
 
 `sudo nano /etc/postgresql/10/main/pg_hba.conf`  peer -> trust -> md5 then `ALTER USER postgres PASSWORD 'my_postgres_password';` 
 
