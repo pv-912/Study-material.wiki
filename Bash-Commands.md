@@ -3,6 +3,11 @@
 
 `ls -1 | wc -l` Count number of files in dir 
 
+
+####### remove upper commit
+`git reset HEAD^` # remove commit locally
+`git push origin +HEAD` # force-push the new HEAD commit
+
 ` ssh -L 8888:127.0.0.1:8888 liggghts@192.168.104.66 -N -v -v` Run jupyter from remote server
 
 `ssh-copy-id user@ip-address` Add ssh key to remote server
