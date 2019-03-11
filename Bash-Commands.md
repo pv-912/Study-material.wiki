@@ -4,7 +4,8 @@
 `ls -1 | wc -l` Count number of files in dir 
 
 ##### Force pull 
-`git fetch -all`
+`git fetch --all`
+
 `git reset --hard origin/master`
 
 ##### Remove upper commit
