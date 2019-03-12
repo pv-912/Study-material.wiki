@@ -20,3 +20,8 @@
 
 - [VBoxManage not found. Make sure VirtualBox is installed and VBoxManage is in the path](https://github.com/docker/machine/issues/4590#issuecomment-432821143)
 
+`sudo docker exec -it bookbrainz-site bash` get docker bash access
+
+`npm run build-less`  to buils less files
+
+`npm run postinstall` to download style folders
