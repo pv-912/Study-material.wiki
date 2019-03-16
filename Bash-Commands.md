@@ -57,3 +57,7 @@
 `docker push username/repository:tag`             Upload tagged image to registry
 
 `docker run username/repository:tag`                    Run image from a registry
+
+
+###### AWS Login
+`ssh -i "sparkmain.pem" ubuntu@ec2-18-216-9-110.us-east-2.compute.amazonaws.com`
