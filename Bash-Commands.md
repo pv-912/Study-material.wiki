@@ -17,6 +17,10 @@ npm >= 5 - `watchman watch-del-all && rm -rf $TMPDIR/react-* && rm -rf node_modu
 
 Windows - `del %appdata%\Temp\react-native-* & cd android & gradlew clean & cd .. & del node_modules/ & npm cache clean --force & npm install & npm start -- --reset-cache`
 
+##### command to avoid ENOSPC:
+`echo fs.inotify.max_user_watches=524288 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p`
+
+
 ##### Remove upper commit
 
 `git reset HEAD^`  # remove commit locally
