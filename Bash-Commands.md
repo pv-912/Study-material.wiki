@@ -3,6 +3,9 @@
 
 `ls -1 | wc -l` Count number of files in dir 
 
+##### react native
+`open "rndebugger://set-debugger-loc?host=localhost&port=8081"` to open debugger
+
 ##### Force pull 
 `git fetch --all`
 
