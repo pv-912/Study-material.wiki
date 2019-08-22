@@ -1,0 +1,2 @@
+- `df -h` check disk log
+- `sudo reboot` to reboot
