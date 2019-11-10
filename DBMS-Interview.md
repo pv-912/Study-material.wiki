@@ -1,1 +1,14 @@
-Atomicity: As a transaction is set of logically related operations, either all of them should be executed or none.
+
+
+**Conflicting operations**: Two operations are said to be conflicting if all conditions satisfy:
+* They belong to different transactions
+* They operate on the same data item
+* At Least one of them is a write operation
+
+A **transaction** is a single logical unit of work which accesses and possibly modifies the contents of a database. Transactions access data using read and write operations. In order to maintain consistency in a database, before and after transaction, certain properties are followed. These are called ACID properties.
+* **Atomicity**: As a transaction is set of logically related operations, either all of them should be executed or none.
+* **Consistency** This means that integrity constraints must be maintained so that the database is consistent before and after the transaction. It refers to correctness of a database. 
+* **Isolation** This property ensures that multiple transactions can occur concurrently without leading to inconsistency of database state. Transactions occur independently without interference. Changes occurring in a particular transaction will not be visible to any other transaction until that particular change in that transaction is written to memory or has been committed. This property ensures that the execution of transactions concurrently will result in a state that is equivalent to a state achieved these were executed serially in some order.
+* **Durability:** This property ensures that once the transaction has completed execution, the updates and modifications to the database are stored in and written to disk and they persist even if system failure occurs.
+
+[**LOCKING**](https://www.geeksforgeeks.org/implementation-of-locking-in-dbms/)
