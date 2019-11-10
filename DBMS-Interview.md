@@ -1,0 +1,1 @@
+Atomicity: As a transaction is set of logically related operations, either all of them should be executed or none.
