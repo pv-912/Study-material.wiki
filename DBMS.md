@@ -29,3 +29,15 @@ Disadvantage –
 **Rigorous 2-PL** –This requires that in addition to the lock being 2-Phase all Exclusive(X) and Shared(S) Locks held by the transaction be released until after the Transaction Commits.
 
 **Conservative 2-PL** – A.K.A Static 2-PL, this protocol requires the transaction to lock all the items it access before the Transaction begins execution by predeclaring its read-set and write-set. 
+
+**Starvation in DBMS** - Reasons of Starvation –
+* If waiting scheme for locked items is unfair. ( priority queue )
+* Victim selection. ( same transaction is selected as a victim repeatedly )
+* Resource leak.
+* Via denial-of-service attack.
+
+What are the solutions to starvation –
+* Increasing Priority –Starvation occurs when a transaction has to wait for an indefinite time, In this situation, we can increase the priority of that particular transaction/s. But the drawback with this solution is that it may happen that the other transaction may have to wait longer until the highest priority transaction comes and proceeds.
+* Modification in Victim Selection algorithm 
+* First Come First Serve approach
+* Wait for die and wound wait scheme
