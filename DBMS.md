@@ -12,3 +12,20 @@ A **transaction** is a single logical unit of work which accesses and possibly m
 * **Durability:** This property ensures that once the transaction has completed execution, the updates and modifications to the database are stored in and written to disk and they persist even if system failure occurs.
 
 [**LOCKING**](https://www.geeksforgeeks.org/implementation-of-locking-in-dbms/)
+
+**Graph Based Locking** Advantage –
+* Ensures Conflict Serializable Schedule.
+* Ensures Deadlock Free Schedule
+* Unlocking can be done anytime
+
+Disadvantage –
+* Unnecessary locking overheads may happen sometimes, like if we want both D and E, then at least we have to lock B to follow the protocol.
+* Cascading Rollbacks is still a problem. We don’t follow a rule of when Unlock operation may occur so this problem persists for this protocol.
+
+**Categories of Two Phase Locking**
+
+**Strict 2-PL**–This requires that in addition to the lock being 2-Phase all Exclusive(X) Locks held by the transaction be released until after the Transaction Commits.
+
+**Rigorous 2-PL** –This requires that in addition to the lock being 2-Phase all Exclusive(X) and Shared(S) Locks held by the transaction be released until after the Transaction Commits.
+
+**Conservative 2-PL** – A.K.A Static 2-PL, this protocol requires the transaction to lock all the items it access before the Transaction begins execution by predeclaring its read-set and write-set. 
