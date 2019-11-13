@@ -1,5 +1,4 @@
 
-
 **Conflicting operations**: Two operations are said to be conflicting if all conditions satisfy:
 * They belong to different transactions
 * They operate on the same data item
@@ -41,3 +40,5 @@ What are the solutions to starvation –
 * Modification in Victim Selection algorithm 
 * First Come First Serve approach
 * Wait for die and wound wait scheme
+
+[DB recovery techniques](https://www.geeksforgeeks.org/database-recovery-techniques-in-dbms/)
