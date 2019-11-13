@@ -19,3 +19,5 @@ Validation confirms the right product and verification confirms if the product i
 **Q.What is black-box and white-box testing?**<br/>
 A. Black-box testing checks if the desired outputs are produced when valid input values are given. It does not verify the actual implementation of the program.
 White-box testing not only checks for desired and valid output when valid input is provided but also it checks if the code is implemented correctly.
+
+**Threading** A single-threaded application is desirable for the sake of simplicity and readability when there is no performance penalty. A multithreaded application is desired when multiple CPU cores can be used concurrently and independently of each other.  This means the data being used by each core and each thread is by a large independent.  This applies to I/O intensive and computational tasks. A simple example would be to compute to sum the logarithms of an input batch of 1 million numbers.
