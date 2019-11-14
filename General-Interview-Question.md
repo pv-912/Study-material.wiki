@@ -52,3 +52,6 @@ On the basis of synchronization, processes are categorized as one of the followi
 
 **Race Condition** : When more than one processes are executing the same code or accessing the same memory or any shared variable in that condition there is a possibility that the output or the value of the shared variable is wrong so for that all the processes doing race to say that my output is correct this condition known as
 race condition.
+
+**[mutex vs sephamore](https://www.geeksforgeeks.org/mutex-vs-semaphore/)**
+
