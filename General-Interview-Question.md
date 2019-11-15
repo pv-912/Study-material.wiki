@@ -55,3 +55,4 @@ race condition.
 
 **[mutex vs sephamore](https://www.geeksforgeeks.org/mutex-vs-semaphore/)**
 
+_Virtual memory is not a memory unit, its a technique._
