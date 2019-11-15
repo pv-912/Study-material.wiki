@@ -1,5 +1,6 @@
 ### **[Polymorphism](https://www.geeksforgeeks.org/polymorphism-in-c/)**
 ### **[Encapsulation](https://www.geeksforgeeks.org/encapsulation-in-java/)**
+### **[Multiple Inheritance](https://www.geeksforgeeks.org/multiple-inheritance-in-c/)**
 
 Overloading doesn’t work for the derived class in the C++ programming language. There is no overload resolution between Base and Derived. The compiler looks into the scope of Derived, finds the single function “double f(double)” and calls it. It never disturbs the (enclosing) scope of Base.
 
@@ -97,3 +98,14 @@ A pure virtual function (or abstract function) in C++ is a virtual function for 
 * We can have pointers and references of abstract class type.
 * If we do not override the pure virtual function in derived class, then derived class also becomes an abstract class.
 *  An abstract class can have constructors.
+
+**Inheritance** is one in which a new class is created that inherits the properties of the already existing class. It supports the concept of code reusability and reduces the length of the code in object-oriented programming. Types of Inheritance are:
+* Single inheritance
+* Multi-level inheritance
+* Multiple inheritance
+* Hybrid inheritance
+* Hierarchical inheritance
+
+**Polymorphism** is that in which we can perform a task in multiple forms or ways. It is applied to the functions or methods. Polymorphism allows the object to decide which form of the function to implement at compile-time as well as run-time. Types of Polymorphism are:
+* Compile-time polymorphism (Method overloading)
+* Run-time polymorphism (Method Overriding)
