@@ -102,10 +102,31 @@ A pure virtual function (or abstract function) in C++ is a virtual function for 
 **Inheritance** is one in which a new class is created that inherits the properties of the already existing class. It supports the concept of code reusability and reduces the length of the code in object-oriented programming. Types of Inheritance are:
 * Single inheritance
 * Multi-level inheritance
-* Multiple inheritance
+* Multiple inheritances
 * Hybrid inheritance
 * Hierarchical inheritance
 
 **Polymorphism** is that in which we can perform a task in multiple forms or ways. It is applied to the functions or methods. Polymorphism allows the object to decide which form of the function to implement at compile-time as well as run-time. Types of Polymorphism are:
 * Compile-time polymorphism (Method overloading)
 * Run-time polymorphism (Method Overriding)
+
+**_In C++, virtual functions can be private and can be overridden by the derived class._**
+
+**Can virtual fnc be inlined** Virtual functions are used to achieve runtime polymorphism or say late binding or dynamic binding. Inline functions are used for efficiency. Whenever a virtual function is called using base class reference or pointer it cannot be inlined (because the call is resolved at runtime), but whenever called using the object (without reference or pointer) of that class, can be inlined because the compiler knows the exact class of the object at compile time.
+
+_Virtual functions allow us to create a list of base class pointers and call methods of any of the derived classes without even knowing kind of derived class object. For example, consider an employee management software for an organization._
+Let the code has a simple base class Employee , the class contains virtual functions like raiseSalary(), transfer(), promote(), etc. Different types of employees like Manager, Engineer, etc. may have their own implementations of the virtual functions present in base class Employee. In our complete software, we just need to pass a list of employees everywhere and call appropriate functions without even knowing the type of employee. For example, we can easily raise the salary of all employees by iterating through the list of employees. Every type of employee may have its own logic in its class, but we don’t need to worry about them because if raiseSalary() is present for a specific employee type, only that function would be called.
+
+Encapsulation is defined as the wrapping up of data under a single unit. It is the mechanism that binds together code and the data it manipulates. Another way to think about encapsulation is, it is a protective shield that prevents the data from being accessed by the code outside this shield. As in encapsulation, the data in a class is hidden from other classes, so it is also known as data-hiding.
+* While encapsulation is the process or method to contain the information.
+* While in encapsulation, problems are solved at the implementation level.
+* encapsulation can be implemented using by access modifier i.e. private, protected and public.
+* in encapsulation, the data is hidden using methods of getters and setters.
+
+Data **Abstraction** is the property by virtue of which only the essential details are displayed to the user. The trivial or the non-essentials units are not displayed to the user. Ex: A car is viewed as a car rather than its individual components.
+Data Abstraction may also be defined as the process of identifying only the required characteristics of an object ignoring the irrelevant details. The properties and behaviours of an object differentiate it from other objects of similar type and also help in classifying/grouping the objects.
+* Abstraction is the method of hiding the unwanted information.
+* Abstraction is the process or method of gaining the information.
+* In abstraction, problems are solved at the design or interface level.
+* We can implement abstraction using abstract class and interfaces.
+* In abstraction, implementation complexities are hidden using abstract classes and interfaces.
