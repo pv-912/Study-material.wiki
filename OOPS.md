@@ -32,9 +32,9 @@ In C++, a Copy Constructor may be called in the following cases:
 **When is user-defined copy constructor needed?**
 If we don’t define our own copy constructor, the C++ compiler creates a default copy constructor for each class which does a member-wise copy between objects. The compiler created copy constructor works fine in general. We need to define our own copy constructor only if an object has pointers or any runtime allocation of the resource like filehandle, a network connection..etc.
 
-_Default constructor does the only shallow copy._
+**_Default constructor does the only shallow copy._**
 
-_Deep copy is possible only with the user-defined copy constructor._
+**_Deep copy is possible only with the user-defined copy constructor._**
 
 **Can we make copy constructor private?**
 Yes, a copy constructor can be made private. When we make a copy constructor private in a class, objects of that class become non-copyable. This is particularly useful when our class has pointers or dynamically allocated resources. In such situations, we can either write our own copy constructor like above String example or make a private copy constructor so that users get compiler errors rather than surprises at runtime.
@@ -57,8 +57,43 @@ Friendship is not inherited. The concept of friends is not there in Java.
 
 **Virtual functions in derived classes** In C++, once a member function is declared as a virtual function in a base class, it becomes virtual in every class derived from that base class. In other words, it is not necessary to use the keyword virtual in the derived class while declaring redefined versions of the virtual base class function.
 
-**Can we make a class constructor virtual in C++ to create polymorphic objects?** No. C++ being statically typed (the purpose of RTTI is different) language, it is meaningless to the C++ compiler to create an object polymorphically. The compiler must be aware of the class type to create the object. In other words, what type of object to be created is a compile-time decision from the C++ compiler perspective. If we make constructor virtual, compiler flags an error. _In fact, except inline, no other keyword is allowed in the declaration of the constructor._
+**Can we make a class constructor virtual in C++ to create polymorphic objects?** No. C++ being statically typed (the purpose of RTTI is different) language, it is meaningless to the C++ compiler to create an object polymorphically. The compiler must be aware of the class type to create the object. In other words, what type of object to be created is a compile-time decision from the C++ compiler perspective. If we make constructor virtual, compiler flags an error. **_In fact, except inline, no other keyword is allowed in the declaration of the constructor._**
 
 **virtual constructor** creates an object of class hierarchy at runtime based on some input. When we want to copy construct an object from another object created by the virtual constructor, we can’t use a usual copy constructor. We need a special cloning function that can duplicate the object at runtime.
 As an example, consider a drawing application. You can select an object already drawn on the canvas and paste one more instance of the same object. From the programmer's perspective, we can’t decide which object will be copy-pasted as it is runtime decision. We need a virtual copy constructor to help.
 Similarly, consider the clipboard application. A clipboard can hold different types of objects, and copy objects from existing objects, paste them on application canvas. Again, what type of object to be copied is a runtime decision. Virtual copy constructor fills the gap here
+
+**Virtual destructor** Deleting a derived class object using a pointer to a base class that has non-virtual destructor results in undefined behavior. To correct this situation, the base class should be defined with a virtual destructor. Making base class destructor virtual guarantees that the object of a derived class is destructed properly, i.e., both base class and derived class destructors are called. As a guideline, **_any time you have a virtual function in a class, you should immediately add a virtual destructor (even if it does nothing)._**
+
+`class base { 
+	public: 
+      base()	 { cout<<"Constructing base \n"; } 
+      virtual ~base() { cout<<"Destructing base \n"; }	 
+}; 
+class derived: public base { 
+  public: 
+      derived()	 { cout<<"Constructing derived \n"; } 
+      ~derived() { cout<<"Destructing derived \n"; } 
+}; 
+`
+
+**Pure Functions** A function is called pure function if it always returns the same result for the same argument values and it has no side effects like modifying an argument (or global variable) or outputting something. The only result of calling a pure function is the return value. Examples of pure functions are strlen(), pow(), sqrt() etc. Examples of impure functions are printf(), rand(), time(), etc.
+`__attribute__ ((pure)) return-type fun-name(arguments1, …) {body}`
+
+**Can a destructor be pure virtual in C++?**
+Yes, it is possible to have a pure virtual destructor. Pure virtual destructors are legal in standard C++ and one of the most important things to remember is that if a class contains a pure virtual destructor, it must provide a function body for the pure virtual destructor. You may be wondering why a pure virtual function requires a function body. The reason is that destructors (unlike other functions) are not actually ‘overridden’, rather they are always called in the reverse order of the class derivation. This means that a derived class’ destructor will be invoked first, then base class destructor will be called. If the definition of the pure virtual destructor is not provided, then what function body will be called during object destruction? Therefore the compiler and linker enforce the existence of a function body for pure virtual destructors.
+**_It is important to note that a class becomes an abstract class when it contains a pure virtual destructor._**
+
+`public: 
+    virtual ~Test()=0; // Test now becomes abstract class 
+}; 
+Test::~Test() { } `
+
+**Pure Virtual Functions and Abstract Classes in C++**
+Sometimes implementation of all functions cannot be provided in a base class because we don’t know the implementation. Such a class is called an abstract class. For example, let Shape be a base class. We cannot provide the implementation of function draw() in Shape, but we know every derived class must have the implementation of draw(). Similarly, an Animal class doesn’t have the implementation of the move() (assuming that all animals move), but all animals must know how to move. We cannot create objects of abstract classes.
+
+A pure virtual function (or abstract function) in C++ is a virtual function for which we don’t have an implementation, we only declare it. A pure virtual function is declared by assigning 0 in the declaration. 
+* A class is abstract if it has at least one pure virtual function.
+* We can have pointers and references of abstract class type.
+* If we do not override the pure virtual function in derived class, then derived class also becomes an abstract class.
+*  An abstract class can have constructors.
