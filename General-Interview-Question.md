@@ -56,3 +56,11 @@ race condition.
 **[mutex vs sephamore](https://www.geeksforgeeks.org/mutex-vs-semaphore/)**
 
 _Virtual memory is not a memory unit, its a technique._
+
+**[SDE Testing type](https://www.geeksforgeeks.org/types-software-testing/)**
+Unit testing, Integration testing, Regression testing, Smoke testing, Alpha testing, Beta testing, System testing, Stress testing, Performance testing
+
+**Black Box testing** :- It is used for validation.  In this, we ignore the internal working mechanism and focuses on what is the output?.
+
+**White Box testing** :- It is used for verification. In this, we focus on internal mechanism i.e. how the output is achieved?
+
