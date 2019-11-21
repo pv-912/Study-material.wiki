@@ -1,4 +1,4 @@
-
+[a-thorough-introduction-to-distributed-systems BLOG](https://medium.com/free-code-camp/a-thorough-introduction-to-distributed-systems-3b91562c9b3c)
 
 Gather requirements and scope the problem. Ask questions to clarify use cases and constraints. Discuss assumptions.
 * Who is going to use it?
@@ -20,6 +20,11 @@ Gather requirements and scope the problem. Ask questions to clarify use cases an
 * **Consistency** - Every read receives the most recent write or an error
 * **Availability** - Every request receives a response, without guarantee that it contains the most recent version of the information
 * **Partition Tolerance** - The system continues to operate despite arbitrary partitioning due to network failures
+
+***
+What is a distributed system?
+A distributed system in its simplest definition is a group of computers working together as to appear as a single computer to the end-user.
+These machines have a shared state, operate concurrently and can fail independently without affecting the whole system’s uptime.
 
 ***
 On the failure side, an ideal system isn't disrupted by the loss of a server. Losing a server should simply decrease system capacity by the same amount it increased overall capacity when it was added. Let's call this **redundancy**.
@@ -66,10 +71,42 @@ Use Apache HBase when you need random, realtime read/write access to your Big Da
 
 The **Apache Hive** data warehouse software facilitates reading, writing, and managing large datasets residing in distributed storage using SQL. The structure can be projected onto data already in storage. A command-line tool and JDBC driver are provided to connect users to Hive.
 ***
-**Reverse Proxy **
+**Reverse Proxy**
 A reverse proxy, like varnish, centralizes internal services and provides unified interfaces to the public. For example, www.example.com/index and www.example.com/sports appear to come from the same domain, but in fact, they are from different microservices behind the reverse proxy. The reverse proxy could also help with caching and load balancing.
 
 
 **Stateless**  : The server would not store any state, that is session information to identify the user over multiple subsequent requests. Each request should include some way of identifying the user. One way to achieve that is to use a token (for example JSON web token or oAuth). This token would be sent with each request (usually in the request headers).
 
+**_Fault Tolerance_** — a cluster of ten machines across two data centers is inherently more fault-tolerant than a single machine. Even if one data center catches on fire, your application would still work.
+
+**Low Latency** — The time for a network packet to travel the world is physically bounded by the speed of light. For example, the shortest possible time for a request‘s round-trip time (that is, go back and forth) in a fiber-optic cable between New York to Sydney is 160ms. Distributed systems allow you to have a node in both cities, allowing traffic to hit the node that is closest to it.
+
+Most distributed databases are NoSQL non-relational databases, limited to key-value semantics. They provide incredible performance and scalability at **the cost of consistency or availability**.
+
+***
+
+**CAP Theorem** 
+
+![cap](https://miro.medium.com/max/819/1*hIUyhmHbihiiMRP7hWgBSw.png)
+
+the CAP theorem states that a distributed data store cannot simultaneously be consistent, available and partition tolerant.
+
+Examples of eventual consistency database with the available distributed system — Cassandra, Riak, Voldemort
+Of course, there are other data stores which prefer stronger consistency — HBase, Couchbase, Redis, Zookeeper
+
+**Cassandra** , is a distributed No-SQL database which prefers the AP properties out of the CAP, settling with eventual consistency. I must admit this may be a bit misleading, as Cassandra is highly configurable — you can make it provide strong consistency at the expense of availability as well, but that is not its common use case.
+
+Cassandra uses consistent hashing to determine which nodes out of your cluster must manage the data you are passing in. You set a replication factor, which basically states to how many nodes you want to replicate your data.
+
+Cassandra does not provide some fundamental features of ACID databases — namely, transactions.
+
+***
+
+**Consensus** Database transactions are tricky to implement in distributed systems as they require each node to agree on the right action to take (abort or commit). This is known as consensus and it is a fundamental problem in distributed systems.
+
+***
+Distributed computing is the key to the influx of Big Data processing.  It is the technique of splitting an enormous task (e.g aggregate 100 billion records), of which no single computer is capable of practically executing on its own, into many smaller tasks, each of which can fit into a single commodity machine. 
+
+**MapReduce** can be simply defined as two steps — mapping the data and reducing it to something meaningful.
+MapReduce is somewhat legacy nowadays and brings some problems with it. Because it works in batches (jobs) a problem arises where if your job fails — you need to restart the whole thing. Namely Lambda Architecture (mix of batch processing and stream processing) and Kappa Architecture (only stream processing). These advances in the field have brought new tools enabling them — Kafka Streams, Apache Spark, Apache Storm, Apache Samza.
 
