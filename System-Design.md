@@ -100,6 +100,9 @@ Of course, there are other data stores which prefer stronger consistency — HBa
 
 Cassandra uses consistent hashing to determine which nodes out of your cluster must manage the data you are passing in. You set a replication factor, which basically states how many nodes you want to replicate your data.
 
+
+Also, in such data stores, deletes don’t get applied instantly, data is retained for certain days (to support undeleting) before getting removed from the system permanently.
+
 Cassandra addresses the problem of failures by employing a peer-to-peer distributed system across homogeneous nodes where data is distributed among all nodes in the cluster. Each node frequently exchanges state information about itself and other nodes across the cluster using peer-to-peer gossip communication protocol. A sequentially written commit log on each node captures write activity to ensure data durability. 
 Cassandra does not provide some fundamental features of ACID databases — namely, transactions.
 
@@ -177,3 +180,13 @@ Disadvantage :
 
 A **message queue** is a software engineering component used for communication between processes or between threads within the same process. Message queues provide an asynchronous communication protocol in which the sender and receiver of messages don't need to interact at the same time - messages are held in the queue until the recipient retrieves them. <br/>
 Message queues are used within operating systems or applications as a way for programs to communicate with one another. They may also be used to pass messages between computer systems.
+
+We can introduce a cache for metadata servers to cache hot database rows. We can use Memcache to cache the data and Application servers before hitting the database can quickly check if the cache has desired rows. Least Recently Used (LRU) can be a reasonable cache eviction policy for our system.
+***
+**Server-Sent Events (SSEs)**
+Under SSEs the client establishes a persistent and long-term connection with the server. The server uses this connection to send data to a client. If the client wants to send data to the server, it would require the use of another technology/protocol to do so.
+
+* Client requests data from a server using regular HTTP.
+* The requested webpage opens a connection to the server.
+* The server sends the data to the client whenever there’s new information available.
+* SSEs are best when we need real-time traffic from the server to the client or if the server is generating data in a loop and will be sending multiple events to the client.
