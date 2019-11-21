@@ -18,9 +18,11 @@ Gather requirements and scope the problem. Ask questions to clarify use cases an
 * **Latency** is the time to perform some action or to produce some result.
 * **Throughput** is the number of such actions or results per unit of time.
 * **Consistency** - Every read receives the most recent write or an error
-* **Availability** - Every request receives a response, without guarantee that it contains the most recent version of the information
-* **Partition Tolerance** - The system continues to operate despite arbitrary partitioning due to network failures
-
+* **Availability** - Every request receives a response, without the guarantee that it contains the most recent version of the information
+* **Partition Tolerance** - The system continues to operate despite arbitrary partitioning due to network failures. 
+* **Eventual consistency** makes sure that data of each node of the database gets consistent eventually. Eventual consistency offers low latency at the risk of returning stale(old) data. 
+Strong Consistency :  It says data will get passed on to all the replicas as soon as a written request comes to one of the replicas of the database.
+But during the time these replicas are being updated with new data, response to any subsequent read/write requests by any of the replicas will get delayed as all replicas are busy in keeping each other consistent.
 ***
 What is a distributed system?
 A distributed system in its simplest definition is a group of computers working together as to appear as a single computer to the end-user.
@@ -32,7 +34,7 @@ On the failure side, an ideal system isn't disrupted by the loss of a server. Lo
 * Citrix NetScaler Hardware load balancer.
 * HAproxy Software load balancer.
 
-**Redis** is an open source (BSD licensed), in-memory data structure store, used as a database, cache and message broker.
+**Redis** is an open-source (BSD licensed), in-memory data structure store, used as a database, cache and message broker.
 ***
 Load balancing helps you scale horizontally across an ever-increasing number of servers, but **caching** will enable you to make vastly better use of the resources you already have, as well as making otherwise unattainable product requirements feasible.
 **Caching consists of**: precalculating results (e.g. the number of visits from each referring domain for the previous day), pre-generating expensive indexes (e.g. suggested stories based on a user's click history), and storing copies of frequently accessed data in a faster backend (e.g. Memcache instead of PostgreSQL.
@@ -96,8 +98,9 @@ Of course, there are other data stores which prefer stronger consistency — HBa
 
 **Cassandra** , is a distributed No-SQL database which prefers the AP properties out of the CAP, settling with eventual consistency. I must admit this may be a bit misleading, as Cassandra is highly configurable — you can make it provide strong consistency at the expense of availability as well, but that is not its common use case.
 
-Cassandra uses consistent hashing to determine which nodes out of your cluster must manage the data you are passing in. You set a replication factor, which basically states to how many nodes you want to replicate your data.
+Cassandra uses consistent hashing to determine which nodes out of your cluster must manage the data you are passing in. You set a replication factor, which basically states how many nodes you want to replicate your data.
 
+Cassandra addresses the problem of failures by employing a peer-to-peer distributed system across homogeneous nodes where data is distributed among all nodes in the cluster. Each node frequently exchanges state information about itself and other nodes across the cluster using peer-to-peer gossip communication protocol. A sequentially written commit log on each node captures write activity to ensure data durability. 
 Cassandra does not provide some fundamental features of ACID databases — namely, transactions.
 
 ***
@@ -110,3 +113,67 @@ Distributed computing is the key to the influx of Big Data processing.  It is th
 **MapReduce** can be simply defined as two steps — mapping the data and reducing it to something meaningful.
 MapReduce is somewhat legacy nowadays and brings some problems with it. Because it works in batches (jobs) a problem arises where if your job fails — you need to restart the whole thing. Namely Lambda Architecture (mix of batch processing and stream processing) and Kappa Architecture (only stream processing). These advances in the field have brought new tools enabling them — Kafka Streams, Apache Spark, Apache Storm, Apache Samza.
 
+**HDFS** HDFS
+Hadoop Distributed File System (HDFS) is the distributed file system used for distributed computing via the Hadoop framework. Boasting widespread adoption, it is used to store and replicate large files (GB or TB in size) across many machines.
+Its architecture consists mainly of NameNodes and DataNodes. NameNodes are responsible for keeping metadata about the cluster, like which node contains which file blocks. They act as coordinators for the network by figuring out where best to store and replicate files, tracking the system’s health. DataNodes simply store files and execute commands like replicating a file, writing a new one and others.
+***
+**Distributed Messaging**
+
+**RabbitMQ** — Message broker which allows you finer-grained control of message trajectories via routing rules and other easily configurable settings. It can be called a smart broker, as it has a lot of logic in it and tightly keeps track of messages that pass through it. Provides settings for both AP and CP from CAP. Uses a push model for notifying the consumers.
+
+**Kafka** — Message broker (and all-out platform) which is a bit lower level, as in it does not keep track of which messages have been read and does not allow for the complex routing logic. This helps it achieve amazing performance. 
+
+***
+
+**Erlang Virtual Machine**
+Erlang is a functional language that has great semantics for concurrency, distribution, and fault-tolerance. 
+Its model works by having many isolated lightweight processes all with the ability to talk to each other via a built-in system of message passing. 
+
+**BitTorrent**
+BitTorrent is one of the most widely used protocol for transferring large files across the web via torrents. The main idea is to facilitate file transfer between different peers in the network without having to go through the main server.
+Using a BitTorrent client, you connect to multiple computers across the world to download a file. When you open a .torrent file, you connect to a so-called tracker, which is a machine that acts as a coordinator. It helps with peer discovery, showing you the nodes in the network which have the file you want.
+
+***
+[Kafka BLog](https://hackernoon.com/thorough-introduction-to-apache-kafka-6fbf2989bbc1)
+**Kafka**  allowing you to redundantly store absurd amounts of data, have a message bus with huge throughput (millions/sec) and use real-time stream processing on the data that goes through it all at once.
+Kafka is distributed in the sense that it stores, receives and sends messages on different nodes (called brokers).
+
+**Commit Log** A commit log (also referred to as write-ahead log, transaction log) is a persistent ordered data structure which only supports appends. You cannot modify nor delete records from it. It is read from left to right and guarantees item ordering.
+
+Kafka actually stores all of its messages to disk (more on that later) and having them ordered in the structure lets it take advantage of sequential disk reads.
+
+* Reads and writes are a constant time O(1) (knowing the record ID), which compared to other structure’s O(log N) operations on disk is a huge advantage, as each disk seek is expensive.
+* Reads and writes do not affect another. Writing would not lock reading and vice-versa
+
+The reason Kafka has grown in popularity (and continues to do so) is one key thing — businesses nowadays benefit greatly from event-driven architecture. 
+
+**What is Zookeeper?** Zookeeper is a distributed key-value store. It is highly-optimized for reads but writes are slower. It is most commonly used to store metadata and handle the mechanics of clustering (heartbeats, distributing updates/configurations, etc).
+
+It allows clients of the service (the Kafka brokers) to subscribe and have changes sent to them once they happen. This is how brokers know when to switch partition leaders. Zookeeper is also extremely fault-tolerant and it ought to be, as Kafka heavily depends on it.
+
+
+***
+Event-driven: An event, representing something that has happened to which other components may react, should generally be distributed widely. The service raising the event doesn’t know its consumers – it simply makes the event available. It doesn’t expect a confirmation from anyone that the event has been “handled”.
+
+Event-driven architectures are loosely coupled architectures where programming logic is centered around the production, detection, and consumption of events. Besides this general principle, event-driven architectures don't specify too much detail. All of the following could be considered event-driven architectures:
+* A chip programmed using some HDL (Hardware Description Language).
+* An event loop that accepts connections, reads data, processes data and writes data.
+* A front end program was written to handle user and network events using the callback mechanism.
+
+ event-driven architectures are "don't call us, we'll call you" where polling is "keep calling us". It is about mentality/context first, non-functionals later.
+
+Disadvantage :  
+* Coupling Event:based system couples the client and the server together (the client knows the server and the server knows the client), which makes scaling harder.
+* Cost: Event-based architecture is more performant by holding onto more resources (data structures that maps to the client), and hence isn't as resource-efficient.
+* Complexity: Event-based architecture will need to deal with fault tolerance on both sides (client needs to address server failing; server needs to handle client failing).
+1. Creation of events is often costly
+2. Event-Driven systems usually assume 2-way communication
+3. Keeping a connection alive all the time is costly and impossible in some circumstances.
+4. Event-Driven architectures assume that clients are ready to receive the event all the time.
+5. Event-Driven architectures are often complex to implement, understand and maintain. Event-driven is multithreaded and asynchronous by nature, where both multiplies complexity polynomially.  
+
+***
+**Load sharing** is the per packet or per destination based mechanism where one packet goes via one link and the other goes via another.
+
+A **message queue** is a software engineering component used for communication between processes or between threads within the same process. Message queues provide an asynchronous communication protocol in which the sender and receiver of messages don't need to interact at the same time - messages are held in the queue until the recipient retrieves them. <br/>
+Message queues are used within operating systems or applications as a way for programs to communicate with one another. They may also be used to pass messages between computer systems.
