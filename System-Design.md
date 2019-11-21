@@ -55,4 +55,21 @@ Most applications start out with a web application communicating directly with a
 ***
 **MapReduce** is a programming model and an associated implementation for processing and generating big data sets with a parallel, distributed algorithm on a cluster.<br/>
 A MapReduce program is composed of a mapping procedure, which performs filtering and sorting (such as sorting students by the first name into queues, one queue for each name), and a reduce method, which performs a summary operation (such as counting the number of students in each queue, yielding name frequencies). The "MapReduce System" (also called "infrastructure" or "framework") orchestrates the processing by marshaling the distributed servers, running the various tasks in parallel, managing all communications and data transfers between the various parts of the system, and providing for redundancy and fault tolerance.
+***
+
+The **Apache Hadoop** software library is a framework that allows for the distributed processing of large data sets across clusters of computers using simple programming models. It is designed to scale up from single servers to thousands of machines, each offering local computation and storage. Rather than rely on hardware to deliver high-availability, the library itself is designed to detect and handle failures at the application layer, so delivering a highly-available service on top of a cluster of computers, each of which may be prone to failures.
+
+
+**Apache HBase** is the Hadoop database, a distributed, scalable, big data store.
+Use Apache HBase when you need random, realtime read/write access to your Big Data. This project's goal is the hosting of very large tables -- billions of rows X millions of columns -- atop clusters of commodity hardware. Apache HBase is an open-source, distributed, versioned, non-relational database modeled 
+
+
+The **Apache Hive** data warehouse software facilitates reading, writing, and managing large datasets residing in distributed storage using SQL. The structure can be projected onto data already in storage. A command-line tool and JDBC driver are provided to connect users to Hive.
+***
+**Reverse Proxy **
+A reverse proxy, like varnish, centralizes internal services and provides unified interfaces to the public. For example, www.example.com/index and www.example.com/sports appear to come from the same domain, but in fact, they are from different microservices behind the reverse proxy. The reverse proxy could also help with caching and load balancing.
+
+
+**Stateless**  : The server would not store any state, that is session information to identify the user over multiple subsequent requests. Each request should include some way of identifying the user. One way to achieve that is to use a token (for example JSON web token or oAuth). This token would be sent with each request (usually in the request headers).
+
 
