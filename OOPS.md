@@ -55,6 +55,8 @@ Friendship is not inherited. The concept of friends is not there in Java.
 * A static member function cannot be virtual
 * Member function declarations with the same name and the name parameter-type-list cannot be overloaded if any of them is a static member function declaration.For example, following program fails in compilation with error “‘void Test::fun()’ and `static void Test::fun()’ cannot be overloaded ”
 * A static member function can not be declared const, volatile, or const volatile.
+
+This pointer is available to each member function as a hidden implicit argument. It is the object address value as a pointer. For static functions, there is no object address at all because the static function can be called even before the creation of any object using a scope resolution operator. Even calling with an object pointer will not associate any "this" pointer to it. Thus this pointer is not available in any static function.
 ***
 **Virtual functions in derived classes** In C++, once a member function is declared as a virtual function in a base class, it becomes virtual in every class derived from that base class. In other words, it is not necessary to use the keyword virtual in the derived class while declaring redefined versions of the virtual base class function.
 ***
