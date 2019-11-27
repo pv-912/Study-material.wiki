@@ -1,4 +1,60 @@
 
+**How does ORM work?**
+The primary purpose of an ORM is to decouple the domain model from the database schema.
+Object Relational Mapping (ORM) refers to the mapping of persisted data, traditionally stored in an RDBMS, to objects used by the application. This makes working with the data more fluid and natural to the language that the application is written in.
+Object-relational mapping (ORM) is a technique (a.k.a. design pattern) of accessing a relational database from an object-oriented language (Java, for example). ... Hibernate is a big, powerful engine that makes a connection to the database, executes necessary SQL SELECT requests, and retrieves the data.
+
+MongoDB is a document-oriented schema-less storage solution that uses JSON-style documents to represent, query and modify data.
+MongoDB's indexes are binary trees.
+
+MongoDB takes a very interesting approach to addressing NoSQL; it uses BSON for storage, JSON for representation, and JavaScript for administration and Map/Reduce.
+
+JSON: JavaScript Object Notation
+
+
+What is the difference between primary key and unique constraints?
+Primary key cannot have NULL value, the unique constraints can have NULL values. There is only one primary key in a table, but there can be multiple unique constrains. The primary key creates the cluster index automatically but the Unique key does not.
+
+What is an index?
+A database index is a data structure that improves the speed of data retrieval operations on a database table at the cost of additional writes
+ What is normalization?
+
+Normalization is the process of minimizing redundancy and dependency by organizing fields and table of a database. The main aim of Normalization is to add, delete or modify field that can be made in a single table.
+What are all the different normalizations?
+
+The normal forms can be divided into 5 forms, and they are explained below -.
+
+First Normal Form (1NF):.
+This should remove all the duplicate columns from the table. Creation of tables for the related data and identification of unique columns.
+
+Second Normal Form (2NF):.
+Meeting all requirements of the first normal form. Placing the subsets of data in separate tables and Creation of relationships between the tables using primary keys.
+
+Third Normal Form (3NF):.
+This should meet all requirements of 2NF. Removing the columns which are not dependent on primary key constraints.
+
+Fourth Normal Form (4NF):.
+Meeting all the requirements of third normal form and it should not have multi- valued dependencies.
+
+ What is a View?
+
+A view is a virtual table which consists of a subset of data contained in a table. Views are not virtually present, and it takes less space to store. View can have data of one or more tables combined, and it is depending on the relationship.
+ What are all the different types of indexes?
+
+There are three types of indexes -.
+
+Unique Index.
+This indexing does not allow the field to have duplicate values if the column is unique indexed. Unique index can be applied automatically when primary key is defined.
+
+Clustered Index.
+This type of index reorders the physical order of the table and search based on the key values. Each table can have only one clustered index.
+
+NonClustered Index.
+NonClustered Index does not alter the physical order of the table and maintains logical order of data. Each table can have 999 nonclustered indexes.
+
+
+
+
 **Conflicting operations**: Two operations are said to be conflicting if all conditions satisfy:
 * They belong to different transactions
 * They operate on the same data item
