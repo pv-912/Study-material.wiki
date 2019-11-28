@@ -1,3 +1,4 @@
+React comes in two parts, React and ReactDOM. React includes the core component APIs and rendering logic. ReactDOM contains the necessary APIs to render to the browser DOM.
 
 **How does ORM work?**
 The primary purpose of an ORM is to decouple the domain model from the database schema.
@@ -11,6 +12,18 @@ MongoDB takes a very interesting approach to addressing NoSQL; it uses BSON for 
 
 JSON: JavaScript Object Notation
 
+What is express JS used for?
+You can then use a database like MongoDB with Mongoose (for modeling) to provide a backend for your Node.js application. Express.js basically helps you manage everything, from routes, to handling requests and views. Redis is a key/value store -- commonly used for sessions and caching in Node.js applications.
+
+
+Express is a module framework for Node that you can use for applications that are based on server/s that will "listen" for any input/connection requests from clients. When you use it in Node, it is just saying that you are requesting the use of the built-in Express file from your Node modules.
+
+Express is the "backbone" of a lot of Web Apps that have their back end in NodeJS. From what I know, its primary asset being the providence of a routing system that handles the services of "interaction" between 2 hosts. There are plenty of alternatives for it, such as Sails.
+Webpack bundles your client-side code (JavaScript, css, etc) into a single JavaScript file. Webpack is the most common way to bundle a React app during development and for production.
+
+Webpack lets us use npm packages for client-side development by
+* crawling your filesystem, reading calls to require, and bundling all necessary JavaScript files into a single file that can be served on the web
+* polyfilling (faking) the node APIs so that code can run in both environments
 
 What is the difference between primary key and unique constraints?
 Primary key cannot have NULL value, the unique constraints can have NULL values. There is only one primary key in a table, but there can be multiple unique constrains. The primary key creates the cluster index automatically but the Unique key does not.
