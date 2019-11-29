@@ -6,7 +6,9 @@ A Promise is in one of these states:
 **The Event Loop**
 The job of the Event loop is to look into the call stack and determine if the call stack is empty or not. If the call stack is empty, it looks into the message queue to see if there’s any pending callback waiting to be executed.
 
-
+1. Call stack (LIFO)
+2. Message queue (FIFO)
+3. Job queue (FIFO) (Introduced in ES6/2015).
 
 ES6 introduced the concept of job queue/micro-task queue which is used by Promises in JavaScript. The difference between the message queue and the job queue is that the job queue has a higher priority than the message queue, which means that promise jobs inside the job queue/ micro-task queue will be executed before the callbacks inside the message queue.
 
