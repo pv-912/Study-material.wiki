@@ -1,1 +1,1 @@
-Transfer files other PC to own from other PC : `rsync -av -e ssh other@other_IP:/home/other_username/Documents /home/my_username/Documents`
+Transfer files from other PC to own from my PC : `rsync -av -e ssh other@other_IP:/home/other_username/Documents /home/my_username/Documents`
