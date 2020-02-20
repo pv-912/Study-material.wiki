@@ -79,3 +79,5 @@ Windows - `del %appdata%\Temp\react-native-* & cd android & gradlew clean & cd .
 `ssh -i "sparkmain.pem" ubuntu@ec2-18-216-9-110.us-east-2.compute.amazonaws.com`
 
 `rsync -avz --progress -e "ssh -i ~/Documents/Spark-Node/sparkmain.pem" ubuntu@ec2-18-216-9-110.us-east-2.compute.amazonaws.com:/home/ubuntu/spark/backup /home/legolas/Documents/uploads`
+
+`sudo mongoexport --db spark20 --collection counter_students --jsonArray --out counter_students.json`
